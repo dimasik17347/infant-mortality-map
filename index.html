@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивная карта младенческой смертности по регионам за 2010, 2015 и 2020 годы.">
+  <title>Младенческая смертность — интерактивная карта</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./map-data.js"></script>
+  <script defer src="./map.js"></script>
+</head>
+<body>
+  <main class="atlas">
+    <header class="page-header">
+      <div>
+        <h1>Младенческая смертность</h1>
+        <p>Показатели по регионам и их изменение</p>
+      </div>
+      <p class="date-range">2010–2020</p>
+    </header>
+
+    <div class="workspace">
+      <section class="view-panel" aria-label="Выбор карты">
+        <label for="layer">Карта</label>
+        <div class="select-wrap"><select id="layer" aria-describedby="layer-description"></select></div>
+        <p id="layer-description" class="layer-description"></p>
+      </section>
+
+      <section class="map-frame" aria-label="Интерактивная карта">
+        <canvas id="map" tabindex="0" aria-label="Границы регионов" aria-describedby="map-hint">
+          Для просмотра границ нужен браузер с поддержкой Canvas.
+        </canvas>
+        <noscript><p class="load-message">Для просмотра карты включите JavaScript.</p></noscript>
+        <p id="error" class="load-message" hidden>Не удалось загрузить карту. Проверьте, что все файлы сайта находятся в одной папке.</p>
+        <div class="map-tools">
+          <div class="zoom-tools">
+            <button type="button" id="zoom-in" aria-label="Увеличить масштаб">+</button>
+            <button type="button" id="zoom-out" aria-label="Уменьшить масштаб">−</button>
+          </div>
+          <button type="button" id="reset-view">Вся карта</button>
+        </div>
+        <div class="scale" aria-hidden="true"><span id="scale-label"></span><span id="scale-bar"></span></div>
+        <section id="region-card" aria-labelledby="region-name" hidden>
+          <header class="card-header">
+            <div>
+              <h2 id="region-name"></h2>
+              <p>Младенческая смертность</p>
+            </div>
+            <button type="button" id="close-card" aria-label="Закрыть карточку">×</button>
+          </header>
+          <div class="card-body">
+            <h3>По годам, ‰</h3>
+            <dl id="rates"></dl>
+            <h3>Динамика, %</h3>
+            <dl id="changes"></dl>
+            <dl id="area"></dl>
+          </div>
+        </section>
+        <span id="selection-status" role="status" class="sr-only"></span>
+      </section>
+
+      <section class="legend-panel" aria-labelledby="legend-heading">
+        <h2 id="legend-heading">Легенда</h2>
+        <p id="legend-caption" aria-live="polite"></p>
+        <ul id="legend"></ul>
+        <p id="legend-rounding" hidden>Границы интервалов в легенде округлены до сотых.</p>
+      </section>
+
+      <section class="region-panel" aria-label="Выбор территории">
+        <label for="region-picker">Территория</label>
+        <div class="select-wrap">
+          <select id="region-picker">
+            <option value="">Выбрать территорию</option>
+          </select>
+        </div>
+        <p id="map-hint">Наведите на территорию, чтобы увидеть данные. Нажмите, чтобы закрепить карточку.</p>
+      </section>
+
+      <footer class="sources">
+        <p>Границы и показатели из проекта QGIS и связанных таблиц. Площадь рассчитана по контурам на карте.</p>
+        <p>Проекция EPSG:3576</p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
